@@ -30,7 +30,7 @@ struct curso
     int cant_aprobados;
     int cant_diciembre;
     int cant_marzo;
-    struct alumno mejor_alumno;
+    int ind_mejor_alumno;
     struct alumno alumnos[CANT_ALUMNOS];
 };
 
@@ -82,7 +82,7 @@ void cargar_alumnos(struct curso* c)
         if(i == 0 || mejor_promedio < promedio)
         {
             mejor_promedio = promedio;
-            c->mejor_alumno = *a;
+            c->ind_mejor_alumno = i;
         }
 
         evaluar_promedio(promedio, c);
@@ -114,10 +114,12 @@ void limpiar_salto_linea(char* string)
 
 void mostrar_curso(struct curso c)
 {
-    printf("Cantidad aprobados: %d\n", c.cant_aprobados);
+    struct alumno a = c.alumnos[c.ind_mejor_alumno];
+
+    printf("\nCantidad aprobados: %d\n", c.cant_aprobados);
     printf("Cantidad de alumnos que rinden en:\n");
     printf("- Diciembre: %d\n", c.cant_diciembre);
     printf("- Marzo: %d\n", c.cant_marzo);
     printf("\nEl alumno con mejor promedio es:\n");
-    printf("Legajo: %s\tNombre: %s\tPromedio: %.2f", c.mejor_alumno.legajo, c.mejor_alumno.nombre, c.mejor_alumno.promedio);
+    printf("Legajo: %s\tNombre: %s\tPromedio: %.2f", a.legajo, a.nombre, a.promedio);
 }
